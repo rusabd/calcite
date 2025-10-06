@@ -1,0 +1,869 @@
+2025-10-07 00:04:33.027 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - Starting Apache Calcite Parsing Demo
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+=== Demo 6: SQL Query Optimization with SQL Parsing ===
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - SQL Query Optimization Concepts:
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 1. Filter Pushdown: Moves filter conditions closer to data sources
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 2. Project Optimization: Eliminates redundant column selections
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 3. Join Optimization: Reorders joins for better performance
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 4. Cost-Based Optimization: Chooses optimal execution plans
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Example Optimization Rules:
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - FilterProjectTransposeRule: Moves filters through projections
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - ProjectMergeRule: Combines consecutive projections
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - JoinCommuteRule: Reorders join operands
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - FilterJoinRule: Pushes filters through joins
+2025-10-07 00:04:33.028 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+--- SQL Parsing with Filter Pushdown Example ---
+2025-10-07 00:05:14.812 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - Starting Apache Calcite Parsing Demo
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+=== Demo 6: SQL Query Optimization with SQL Parsing ===
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - SQL Query Optimization Concepts:
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 1. Filter Pushdown: Moves filter conditions closer to data sources
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 2. Project Optimization: Eliminates redundant column selections
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 3. Join Optimization: Reorders joins for better performance
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 4. Cost-Based Optimization: Chooses optimal execution plans
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Example Optimization Rules:
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - FilterProjectTransposeRule: Moves filters through projections
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - ProjectMergeRule: Combines consecutive projections
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - JoinCommuteRule: Reorders join operands
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - FilterJoinRule: Pushes filters through joins
+2025-10-07 00:05:14.813 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+--- SQL Parsing with Filter Pushdown Example ---
+2025-10-07 00:05:14.860 [com.smooth.CalciteDemo.main()] INFO  com.smooth.SampleDataSchema - Initialized 6 sample tables
+2025-10-07 00:05:14.975 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - Original SQL Query:
+2025-10-07 00:05:14.975 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - SELECT * FROM (SELECT id, name, age, active FROM users WHERE age > 25) t WHERE active = true
+2025-10-07 00:05:14.992 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '25'; result is false
+2025-10-07 00:05:14.987 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [age, >, 25]
+2025-10-07 00:05:14.999 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'age'; result is false
+2025-10-07 00:05:14.999 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:14.999 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:14.999 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '25'; result is false
+2025-10-07 00:05:14.999 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:14.995 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `age` > 25
+2025-10-07 00:05:14.999 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:14.999 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [active, =, TRUE]
+2025-10-07 00:05:15.000 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.000 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.000 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.000 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.000 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.000 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `active` = TRUE
+2025-10-07 00:05:15.000 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Parsed SQL Node: SqlSelect
+2025-10-07 00:05:15.000 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - SQL Kind: SELECT
+2025-10-07 00:05:15.167 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '25'; result is false
+2025-10-07 00:05:15.167 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [AGE, >, 25]
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AGE'; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '25'; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.167 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `AGE` > 25
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [ACTIVE, =, TRUE]
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'ACTIVE'; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.168 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `ACTIVE` = TRUE
+2025-10-07 00:05:15.194 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SELECT'; result is false
+2025-10-07 00:05:15.194 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '*'; result is false
+2025-10-07 00:05:15.194 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.194 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.194 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'FROM'; result is false
+2025-10-07 00:05:15.194 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '('; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SELECT'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'name'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'age'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'FROM'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'WHERE'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'age'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '25'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ')'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 't'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'WHERE'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.195 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.194 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - After unconditional rewrite: SELECT *
+FROM (SELECT `id`, `name`, `age`, `active`
+FROM `users`
+WHERE `age` > 25) AS `t`
+WHERE `active` = TRUE
+2025-10-07 00:05:15.233 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SELECT'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 't'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 't'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'name'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 't'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'age'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 't'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'FROM'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '('; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SELECT'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'name'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'age'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'FROM'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SAMPLE'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'WHERE'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'age'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '25'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ')'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 't'; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.234 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'WHERE'; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 't'; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.235 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.233 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - After validation: SELECT `t`.`id`, `t`.`name`, `t`.`age`, `t`.`active`
+FROM (SELECT `users`.`id`, `users`.`name`, `users`.`age`, `users`.`active`
+FROM `SAMPLE`.`users` AS `users`
+WHERE `users`.`age` > 25) AS `t`
+WHERE `t`.`active` = TRUE
+2025-10-07 00:05:15.481 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql2rel - Plan after converting SqlNode to RelNode
+LogicalProject(id=[$0], name=[$1], age=[$2], active=[$3])
+  LogicalFilter(condition=[=($3, true)])
+    LogicalProject(id=[$0], name=[$1], age=[$3], active=[$4])
+      LogicalFilter(condition=[>($3, 25)])
+        LogicalTableScan(table=[[SAMPLE, users]])
+
+2025-10-07 00:05:15.492 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Original Query Plan:
+2025-10-07 00:05:15.492 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - LogicalProject(id=[$0], name=[$1], age=[$2], active=[$3])
+  LogicalFilter(condition=[=($3, true)])
+    LogicalProject(id=[$0], name=[$1], age=[$3], active=[$4])
+      LogicalFilter(condition=[>($3, 25)])
+        LogicalTableScan(table=[[SAMPLE, users]])
+
+2025-10-07 00:05:15.524 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - 
+Breadth-first from root:  {
+    rel#22:HepRelVertex(rel#21:LogicalProject.NONE.[](input=HepRelVertex#20,inputs=0..3)) = rel#21:LogicalProject.NONE.[](input=HepRelVertex#20,inputs=0..3), rowcount=7.5, cumulative cost={215.0 rows, 481.0 cpu, 0.0 io}
+    rel#20:HepRelVertex(rel#19:LogicalFilter.NONE.[](input=HepRelVertex#18,condition==($3, true))) = rel#19:LogicalFilter.NONE.[](input=HepRelVertex#18,condition==($3, true)), rowcount=7.5, cumulative cost={207.5 rows, 451.0 cpu, 0.0 io}
+    rel#18:HepRelVertex(rel#17:LogicalProject.NONE.[](input=HepRelVertex#16,inputs=0..1,exprs=[$3, $4])) = rel#17:LogicalProject.NONE.[](input=HepRelVertex#16,inputs=0..1,exprs=[$3, $4]), rowcount=50.0, cumulative cost={200.0 rows, 401.0 cpu, 0.0 io}
+    rel#16:HepRelVertex(rel#15:LogicalFilter.NONE.[](input=HepRelVertex#14,condition=>($3, 25))) = rel#15:LogicalFilter.NONE.[](input=HepRelVertex#14,condition=>($3, 25)), rowcount=50.0, cumulative cost={150.0 rows, 201.0 cpu, 0.0 io}
+    rel#14:HepRelVertex(rel#9:LogicalTableScan.NONE.[](table=[SAMPLE, users])) = rel#9:LogicalTableScan.NONE.[](table=[SAMPLE, users]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+}
+2025-10-07 00:05:15.525 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - Applying rule set [FilterProjectTransposeRule]
+2025-10-07 00:05:15.525 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - collecting garbage
+2025-10-07 00:05:15.527 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#0: Apply rule [FilterProjectTransposeRule] to [rel#19:LogicalFilter,rel#17:LogicalProject]
+2025-10-07 00:05:15.528 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#0: Full plan for rule input [rel#19:LogicalFilter]: 
+LogicalFilter(condition=[=($3, true)])
+  LogicalProject(id=[$0], name=[$1], age=[$3], active=[$4])
+    LogicalFilter(condition=[>($3, 25)])
+      LogicalTableScan(table=[[SAMPLE, users]])
+
+2025-10-07 00:05:15.528 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#0: Full plan for rule input [rel#17:LogicalProject]: 
+LogicalProject(id=[$0], name=[$1], age=[$3], active=[$4])
+  LogicalFilter(condition=[>($3, 25)])
+    LogicalTableScan(table=[[SAMPLE, users]])
+
+2025-10-07 00:05:15.528 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#0: Rule [FilterProjectTransposeRule] produced [rel#24:LogicalProject]
+2025-10-07 00:05:15.528 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#0: Full plan for [rel#24:LogicalProject]:
+LogicalProject(id=[$0], name=[$1], age=[$3], active=[$4])
+  LogicalFilter(condition=[=($4, true)])
+    LogicalFilter(condition=[>($3, 25)])
+      LogicalTableScan(table=[[SAMPLE, users]])
+
+2025-10-07 00:05:15.528 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - collecting garbage
+2025-10-07 00:05:15.529 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - 
+Breadth-first from root:  {
+    rel#22:HepRelVertex(rel#21:LogicalProject.NONE.[](input=HepRelVertex#27,inputs=0..3)) = rel#21:LogicalProject.NONE.[](input=HepRelVertex#27,inputs=0..3), rowcount=7.5, cumulative cost={172.5 rows, 311.0 cpu, 0.0 io}
+    rel#27:HepRelVertex(rel#26:LogicalProject.NONE.[](input=HepRelVertex#25,inputs=0..1,exprs=[$3, $4])) = rel#26:LogicalProject.NONE.[](input=HepRelVertex#25,inputs=0..1,exprs=[$3, $4]), rowcount=7.5, cumulative cost={165.0 rows, 281.0 cpu, 0.0 io}
+    rel#25:HepRelVertex(rel#23:LogicalFilter.NONE.[](input=HepRelVertex#16,condition==($4, true))) = rel#23:LogicalFilter.NONE.[](input=HepRelVertex#16,condition==($4, true)), rowcount=7.5, cumulative cost={157.5 rows, 251.0 cpu, 0.0 io}
+    rel#16:HepRelVertex(rel#15:LogicalFilter.NONE.[](input=HepRelVertex#14,condition=>($3, 25))) = rel#15:LogicalFilter.NONE.[](input=HepRelVertex#14,condition=>($3, 25)), rowcount=50.0, cumulative cost={150.0 rows, 201.0 cpu, 0.0 io}
+    rel#14:HepRelVertex(rel#9:LogicalTableScan.NONE.[](table=[SAMPLE, users])) = rel#9:LogicalTableScan.NONE.[](table=[SAMPLE, users]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+}
+2025-10-07 00:05:15.529 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - Applying rule set [FilterMergeRule]
+2025-10-07 00:05:15.529 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#1: Apply rule [FilterMergeRule] to [rel#23:LogicalFilter,rel#15:LogicalFilter]
+2025-10-07 00:05:15.535 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#1: Full plan for rule input [rel#23:LogicalFilter]: 
+LogicalFilter(condition=[=($4, true)])
+  LogicalFilter(condition=[>($3, 25)])
+    LogicalTableScan(table=[[SAMPLE, users]])
+
+2025-10-07 00:05:15.536 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#1: Full plan for rule input [rel#15:LogicalFilter]: 
+LogicalFilter(condition=[>($3, 25)])
+  LogicalTableScan(table=[[SAMPLE, users]])
+
+2025-10-07 00:05:15.536 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#1: Rule [FilterMergeRule] produced [rel#28:LogicalFilter]
+2025-10-07 00:05:15.536 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#1: Full plan for [rel#28:LogicalFilter]:
+LogicalFilter(condition=[AND(>($3, 25), $4)])
+  LogicalTableScan(table=[[SAMPLE, users]])
+
+2025-10-07 00:05:15.536 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - collecting garbage
+2025-10-07 00:05:15.537 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - 
+Breadth-first from root:  {
+    rel#22:HepRelVertex(rel#21:LogicalProject.NONE.[](input=HepRelVertex#27,inputs=0..3)) = rel#21:LogicalProject.NONE.[](input=HepRelVertex#27,inputs=0..3), rowcount=12.5, cumulative cost={137.5 rows, 301.0 cpu, 0.0 io}
+    rel#27:HepRelVertex(rel#26:LogicalProject.NONE.[](input=HepRelVertex#29,inputs=0..1,exprs=[$3, $4])) = rel#26:LogicalProject.NONE.[](input=HepRelVertex#29,inputs=0..1,exprs=[$3, $4]), rowcount=12.5, cumulative cost={125.0 rows, 251.0 cpu, 0.0 io}
+    rel#29:HepRelVertex(rel#28:LogicalFilter.NONE.[](input=HepRelVertex#14,condition=AND(>($3, 25), $4))) = rel#28:LogicalFilter.NONE.[](input=HepRelVertex#14,condition=AND(>($3, 25), $4)), rowcount=12.5, cumulative cost={112.5 rows, 201.0 cpu, 0.0 io}
+    rel#14:HepRelVertex(rel#9:LogicalTableScan.NONE.[](table=[SAMPLE, users])) = rel#9:LogicalTableScan.NONE.[](table=[SAMPLE, users]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+}
+2025-10-07 00:05:15.537 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - Applying rule set [ProjectMergeRule]
+2025-10-07 00:05:15.538 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#2: Apply rule [ProjectMergeRule] to [rel#21:LogicalProject,rel#26:LogicalProject]
+2025-10-07 00:05:15.539 [com.smooth.CalciteDemo.main()] DEBUG o.a.c.p.A.rule_execution_summary - Rule Attempts Info for HepPlanner
+2025-10-07 00:05:15.540 [com.smooth.CalciteDemo.main()] DEBUG o.a.c.p.A.rule_execution_summary - 
+Rules                                                                   Attempts           Time (us)
+FilterMergeRule                                                                1               6,064
+ProjectMergeRule                                                               1               1,874
+FilterProjectTransposeRule                                                     1                 872
+* Total                                                                        3               8,810
+
+2025-10-07 00:05:15.540 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#21:LogicalProject.NONE.[](input=HepRelVertex#27,inputs=0..3)
+2025-10-07 00:05:15.541 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#26:LogicalProject.NONE.[](input=HepRelVertex#29,inputs=0..1,exprs=[$3, $4])
+2025-10-07 00:05:15.541 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#28:LogicalFilter.NONE.[](input=HepRelVertex#14,condition=AND(>($3, 25), $4))
+2025-10-07 00:05:15.541 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#9:LogicalTableScan.NONE.[](table=[SAMPLE, users])
+2025-10-07 00:05:15.541 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Optimized Query Plan (after filter pushdown):
+2025-10-07 00:05:15.541 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - LogicalProject(id=[$0], name=[$1], age=[$2], active=[$3])
+  LogicalProject(id=[$0], name=[$1], age=[$3], active=[$4])
+    LogicalFilter(condition=[AND(>($3, 25), $4)])
+      LogicalTableScan(table=[[SAMPLE, users]])
+
+2025-10-07 00:05:15.541 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Optimization Analysis:
+2025-10-07 00:05:15.541 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Original: SQL with nested subquery and separate filter operations
+2025-10-07 00:05:15.541 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Parsed: Converted to RelNode representation for optimization
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Optimized: Single table scan with combined filter conditions
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Benefit: Reduced intermediate result sets and improved performance
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+--- Additional SQL Parsing Examples ---
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] INFO  com.smooth.SampleDataSchema - Initialized 6 sample tables
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Example 1: Complex Join Query
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - SQL: SELECT u.name, p.title, o.total_amount FROM users u JOIN posts p ON u.id = p.user_id JOIN orders o ON u.id = o.customer_id WHERE u.active = true AND o.total_amount > 100
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [u.id, =, p.user_id]
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'p'; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'user_id'; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.542 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `u`.`id` = `p`.`user_id`
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [u.id, =, o.customer_id]
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'customer_id'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `u`.`id` = `o`.`customer_id`
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '100'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [u.active, =, TRUE, AND, o.total_amount, >, 100]
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AND'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'total_amount'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '100'; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `u`.`active` = TRUE AND `o`.`total_amount` > 100
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - Parsed as: SqlSelect
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Example 2: Aggregation Query
+2025-10-07 00:05:15.543 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - SQL: SELECT department, COUNT(*) as emp_count, AVG(salary) as avg_salary FROM employees WHERE hire_date > '2020-01-01' GROUP BY department HAVING COUNT(*) > 5 ORDER BY avg_salary DESC
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''2020-01-01''; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [hire_date, >, '2020-01-01']
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'hire_date'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''2020-01-01''; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `hire_date` > '2020-01-01'
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'COUNT'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '('; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '*'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ')'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '5'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [COUNT(*), >, 5]
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'COUNT'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '('; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '*'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ')'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '5'; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.544 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced COUNT(*) > 5
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - Parsed as: SqlOrderBy
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Example 3: Subquery with EXISTS
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - SQL: SELECT * FROM users u WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = u.id AND o.total_amount > 1000)
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '1000'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [o.customer_id, =, u.id, AND, o.total_amount, >, 1000]
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'customer_id'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AND'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'total_amount'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '1000'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.545 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `o`.`customer_id` = `u`.`id` AND `o`.`total_amount` > 1000
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SELECT'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '1'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'FROM'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'orders'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'WHERE'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'customer_id'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AND'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'total_amount'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '1000'; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.546 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [EXISTS, SELECT 1
+FROM `orders` AS `o`
+WHERE `o`.`customer_id` = `u`.`id` AND `o`.`total_amount` > 1000]
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'EXISTS'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SELECT'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '1'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'FROM'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'orders'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'WHERE'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'customer_id'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AND'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'total_amount'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '1000'; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced EXISTS SELECT 1
+FROM `orders` AS `o`
+WHERE `o`.`customer_id` = `u`.`id` AND `o`.`total_amount` > 1000
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - Parsed as: SqlSelect
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Example 4: Window Function Query
+2025-10-07 00:05:15.547 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - SQL: SELECT name, salary, department, ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) as "rank" FROM employees WHERE active = true
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [active, =, TRUE]
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `active` = TRUE
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - Parsed as: SqlSelect
+2025-10-07 00:05:15.548 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+--- Optimization Example ---
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [U.ID, =, P.USER_ID]
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'U'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'ID'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'P'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'USER_ID'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `U`.`ID` = `P`.`USER_ID`
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [U.ID, =, O.CUSTOMER_ID]
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'U'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'ID'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'O'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'CUSTOMER_ID'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `U`.`ID` = `O`.`CUSTOMER_ID`
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '100'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - Attempting to reduce [U.ACTIVE, =, TRUE, AND, O.TOTAL_AMOUNT, >, 100]
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'U'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'ACTIVE'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AND'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'O'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TOTAL_AMOUNT'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '100'; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.549 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql.parser - Reduced `U`.`ACTIVE` = TRUE AND `O`.`TOTAL_AMOUNT` > 100
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SELECT'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'name'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'p'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'title'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'total_amount'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'FROM'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'INNER JOIN'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'posts'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'p'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'ON'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'p'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'user_id'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'INNER JOIN'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'orders'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'ON'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'customer_id'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'WHERE'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AND'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'total_amount'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '100'; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.550 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - After unconditional rewrite: SELECT `u`.`name`, `p`.`title`, `o`.`total_amount`
+FROM `users` AS `u`
+INNER JOIN `posts` AS `p` ON `u`.`id` = `p`.`user_id`
+INNER JOIN `orders` AS `o` ON `u`.`id` = `o`.`customer_id`
+WHERE `u`.`active` = TRUE AND `o`.`total_amount` > 100
+2025-10-07 00:05:15.554 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SELECT'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'name'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'p'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'title'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'total_amount'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'FROM'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SAMPLE'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'users'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'INNER JOIN'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SAMPLE'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'posts'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'p'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'ON'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'p'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'user_id'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'INNER JOIN'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'SAMPLE'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'orders'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'ON'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'id'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'customer_id'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'WHERE'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'u'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'active'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '='; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'TRUE'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AND'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'o'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '.'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'total_amount'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '>'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'CAST'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '('; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '100'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'AS'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is 'DECIMAL'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '('; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '0'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ','; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is '0'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ')'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ')'; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.555 [com.smooth.CalciteDemo.main()] TRACE o.a.c.sql.pretty.SqlPrettyWriter - Token is ''; result is false
+2025-10-07 00:05:15.554 [com.smooth.CalciteDemo.main()] TRACE org.apache.calcite.sql.parser - After validation: SELECT `u`.`name`, `p`.`title`, `o`.`total_amount`
+FROM `SAMPLE`.`users` AS `u`
+INNER JOIN `SAMPLE`.`posts` AS `p` ON `u`.`id` = `p`.`user_id`
+INNER JOIN `SAMPLE`.`orders` AS `o` ON `u`.`id` = `o`.`customer_id`
+WHERE `u`.`active` = TRUE AND `o`.`total_amount` > CAST(100 AS DECIMAL(19, 0))
+2025-10-07 00:05:15.559 [com.smooth.CalciteDemo.main()] DEBUG org.apache.calcite.sql2rel - Plan after converting SqlNode to RelNode
+LogicalProject(name=[$1], title=[$9], total_amount=[$18])
+  LogicalFilter(condition=[AND(=($4, true), >($18, 100))])
+    LogicalJoin(condition=[=($0, $14)], joinType=[inner])
+      LogicalJoin(condition=[=($0, $8)], joinType=[inner])
+        LogicalTableScan(table=[[SAMPLE, users]])
+        LogicalTableScan(table=[[SAMPLE, posts]])
+      LogicalTableScan(table=[[SAMPLE, orders]])
+
+2025-10-07 00:05:15.560 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - Original Query Plan for Complex Join:
+2025-10-07 00:05:15.560 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - LogicalProject(name=[$1], title=[$9], total_amount=[$18])
+  LogicalFilter(condition=[AND(=($4, true), >($18, 100))])
+    LogicalJoin(condition=[=($0, $14)], joinType=[inner])
+      LogicalJoin(condition=[=($0, $8)], joinType=[inner])
+        LogicalTableScan(table=[[SAMPLE, users]])
+        LogicalTableScan(table=[[SAMPLE, posts]])
+      LogicalTableScan(table=[[SAMPLE, orders]])
+
+2025-10-07 00:05:15.561 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - 
+Breadth-first from root:  {
+    rel#60:HepRelVertex(rel#59:LogicalProject.NONE.[](input=HepRelVertex#58,exprs=[$1, $9, $18])) = rel#59:LogicalProject.NONE.[](input=HepRelVertex#58,exprs=[$1, $9, $18]), rowcount=1687.5, cumulative cost={27675.0 rows, 27865.5 cpu, 0.0 io}
+    rel#58:HepRelVertex(rel#57:LogicalFilter.NONE.[](input=HepRelVertex#56,condition=AND(=($4, true), >($18, 100)))) = rel#57:LogicalFilter.NONE.[](input=HepRelVertex#56,condition=AND(=($4, true), >($18, 100))), rowcount=1687.5, cumulative cost={25987.5 rows, 22803.0 cpu, 0.0 io}
+    rel#56:HepRelVertex(rel#55:LogicalJoin.NONE.[](left=HepRelVertex#53,right=HepRelVertex#54,condition==($0, $14),joinType=inner)) = rel#55:LogicalJoin.NONE.[](left=HepRelVertex#53,right=HepRelVertex#54,condition==($0, $14),joinType=inner), rowcount=22500.0, cumulative cost={24300.0 rows, 303.0 cpu, 0.0 io}
+    rel#53:HepRelVertex(rel#52:LogicalJoin.NONE.[](left=HepRelVertex#50,right=HepRelVertex#51,condition==($0, $8),joinType=inner)) = rel#52:LogicalJoin.NONE.[](left=HepRelVertex#50,right=HepRelVertex#51,condition==($0, $8),joinType=inner), rowcount=1500.0, cumulative cost={1700.0 rows, 202.0 cpu, 0.0 io}
+    rel#54:HepRelVertex(rel#46:LogicalTableScan.NONE.[](table=[SAMPLE, orders])) = rel#46:LogicalTableScan.NONE.[](table=[SAMPLE, orders]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+    rel#50:HepRelVertex(rel#43:LogicalTableScan.NONE.[](table=[SAMPLE, users])) = rel#43:LogicalTableScan.NONE.[](table=[SAMPLE, users]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+    rel#51:HepRelVertex(rel#44:LogicalTableScan.NONE.[](table=[SAMPLE, posts])) = rel#44:LogicalTableScan.NONE.[](table=[SAMPLE, posts]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+}
+2025-10-07 00:05:15.561 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - Applying rule set [FilterProjectTransposeRule]
+2025-10-07 00:05:15.561 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - collecting garbage
+2025-10-07 00:05:15.561 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - Applying rule set [FilterMergeRule]
+2025-10-07 00:05:15.561 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - Applying rule set [ProjectMergeRule]
+2025-10-07 00:05:15.561 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - Applying rule set [FilterIntoJoinRule]
+2025-10-07 00:05:15.561 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#3: Apply rule [FilterIntoJoinRule] to [rel#57:LogicalFilter,rel#55:LogicalJoin]
+2025-10-07 00:05:15.562 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#3: Full plan for rule input [rel#57:LogicalFilter]: 
+LogicalFilter(condition=[AND(=($4, true), >($18, 100))])
+  LogicalJoin(condition=[=($0, $14)], joinType=[inner])
+    LogicalJoin(condition=[=($0, $8)], joinType=[inner])
+      LogicalTableScan(table=[[SAMPLE, users]])
+      LogicalTableScan(table=[[SAMPLE, posts]])
+    LogicalTableScan(table=[[SAMPLE, orders]])
+
+2025-10-07 00:05:15.562 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#3: Full plan for rule input [rel#55:LogicalJoin]: 
+LogicalJoin(condition=[=($0, $14)], joinType=[inner])
+  LogicalJoin(condition=[=($0, $8)], joinType=[inner])
+    LogicalTableScan(table=[[SAMPLE, users]])
+    LogicalTableScan(table=[[SAMPLE, posts]])
+  LogicalTableScan(table=[[SAMPLE, orders]])
+
+2025-10-07 00:05:15.562 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#3: Rule [FilterIntoJoinRule] produced [rel#63:LogicalJoin]
+2025-10-07 00:05:15.563 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#3: Full plan for [rel#63:LogicalJoin]:
+LogicalJoin(condition=[=($0, $14)], joinType=[inner])
+  LogicalFilter(condition=[$4])
+    LogicalJoin(condition=[=($0, $8)], joinType=[inner])
+      LogicalTableScan(table=[[SAMPLE, users]])
+      LogicalTableScan(table=[[SAMPLE, posts]])
+  LogicalFilter(condition=[>($5, 100)])
+    LogicalTableScan(table=[[SAMPLE, orders]])
+
+2025-10-07 00:05:15.563 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - collecting garbage
+2025-10-07 00:05:15.563 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - 
+Breadth-first from root:  {
+    rel#60:HepRelVertex(rel#59:LogicalProject.NONE.[](input=HepRelVertex#67,exprs=[$1, $9, $18])) = rel#59:LogicalProject.NONE.[](input=HepRelVertex#67,exprs=[$1, $9, $18]), rowcount=2812.5, cumulative cost={7850.0 rows, 10340.5 cpu, 0.0 io}
+    rel#67:HepRelVertex(rel#66:LogicalJoin.NONE.[](left=HepRelVertex#64,right=HepRelVertex#65,condition==($0, $14),joinType=inner)) = rel#66:LogicalJoin.NONE.[](left=HepRelVertex#64,right=HepRelVertex#65,condition==($0, $14),joinType=inner), rowcount=2812.5, cumulative cost={5037.5 rows, 1903.0 cpu, 0.0 io}
+    rel#64:HepRelVertex(rel#61:LogicalFilter.NONE.[](input=HepRelVertex#53,condition=$4)) = rel#61:LogicalFilter.NONE.[](input=HepRelVertex#53,condition=$4), rowcount=375.0, cumulative cost={2075.0 rows, 1702.0 cpu, 0.0 io}
+    rel#65:HepRelVertex(rel#62:LogicalFilter.NONE.[](input=HepRelVertex#54,condition=>($5, 100))) = rel#62:LogicalFilter.NONE.[](input=HepRelVertex#54,condition=>($5, 100)), rowcount=50.0, cumulative cost={150.0 rows, 201.0 cpu, 0.0 io}
+    rel#53:HepRelVertex(rel#52:LogicalJoin.NONE.[](left=HepRelVertex#50,right=HepRelVertex#51,condition==($0, $8),joinType=inner)) = rel#52:LogicalJoin.NONE.[](left=HepRelVertex#50,right=HepRelVertex#51,condition==($0, $8),joinType=inner), rowcount=1500.0, cumulative cost={1700.0 rows, 202.0 cpu, 0.0 io}
+    rel#54:HepRelVertex(rel#46:LogicalTableScan.NONE.[](table=[SAMPLE, orders])) = rel#46:LogicalTableScan.NONE.[](table=[SAMPLE, orders]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+    rel#50:HepRelVertex(rel#43:LogicalTableScan.NONE.[](table=[SAMPLE, users])) = rel#43:LogicalTableScan.NONE.[](table=[SAMPLE, users]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+    rel#51:HepRelVertex(rel#44:LogicalTableScan.NONE.[](table=[SAMPLE, posts])) = rel#44:LogicalTableScan.NONE.[](table=[SAMPLE, posts]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+}
+2025-10-07 00:05:15.563 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#4: Apply rule [FilterIntoJoinRule] to [rel#61:LogicalFilter,rel#52:LogicalJoin]
+2025-10-07 00:05:15.563 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#4: Full plan for rule input [rel#61:LogicalFilter]: 
+LogicalFilter(condition=[$4])
+  LogicalJoin(condition=[=($0, $8)], joinType=[inner])
+    LogicalTableScan(table=[[SAMPLE, users]])
+    LogicalTableScan(table=[[SAMPLE, posts]])
+
+2025-10-07 00:05:15.563 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#4: Full plan for rule input [rel#52:LogicalJoin]: 
+LogicalJoin(condition=[=($0, $8)], joinType=[inner])
+  LogicalTableScan(table=[[SAMPLE, users]])
+  LogicalTableScan(table=[[SAMPLE, posts]])
+
+2025-10-07 00:05:15.563 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#4: Rule [FilterIntoJoinRule] produced [rel#69:LogicalJoin]
+2025-10-07 00:05:15.563 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - call#4: Full plan for [rel#69:LogicalJoin]:
+LogicalJoin(condition=[=($0, $8)], joinType=[inner])
+  LogicalFilter(condition=[$4])
+    LogicalTableScan(table=[[SAMPLE, users]])
+  LogicalTableScan(table=[[SAMPLE, posts]])
+
+2025-10-07 00:05:15.564 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - collecting garbage
+2025-10-07 00:05:15.564 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - 
+Breadth-first from root:  {
+    rel#60:HepRelVertex(rel#59:LogicalProject.NONE.[](input=HepRelVertex#67,exprs=[$1, $9, $18])) = rel#59:LogicalProject.NONE.[](input=HepRelVertex#67,exprs=[$1, $9, $18]), rowcount=2812.5, cumulative cost={6375.0 rows, 8940.5 cpu, 0.0 io}
+    rel#67:HepRelVertex(rel#66:LogicalJoin.NONE.[](left=HepRelVertex#72,right=HepRelVertex#65,condition==($0, $14),joinType=inner)) = rel#66:LogicalJoin.NONE.[](left=HepRelVertex#72,right=HepRelVertex#65,condition==($0, $14),joinType=inner), rowcount=2812.5, cumulative cost={3562.5 rows, 503.0 cpu, 0.0 io}
+    rel#65:HepRelVertex(rel#62:LogicalFilter.NONE.[](input=HepRelVertex#54,condition=>($5, 100))) = rel#62:LogicalFilter.NONE.[](input=HepRelVertex#54,condition=>($5, 100)), rowcount=50.0, cumulative cost={150.0 rows, 201.0 cpu, 0.0 io}
+    rel#72:HepRelVertex(rel#71:LogicalJoin.NONE.[](left=HepRelVertex#70,right=HepRelVertex#51,condition==($0, $8),joinType=inner)) = rel#71:LogicalJoin.NONE.[](left=HepRelVertex#70,right=HepRelVertex#51,condition==($0, $8),joinType=inner), rowcount=375.0, cumulative cost={600.0 rows, 302.0 cpu, 0.0 io}
+    rel#54:HepRelVertex(rel#46:LogicalTableScan.NONE.[](table=[SAMPLE, orders])) = rel#46:LogicalTableScan.NONE.[](table=[SAMPLE, orders]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+    rel#70:HepRelVertex(rel#68:LogicalFilter.NONE.[](input=HepRelVertex#50,condition=$4)) = rel#68:LogicalFilter.NONE.[](input=HepRelVertex#50,condition=$4), rowcount=25.0, cumulative cost={125.0 rows, 201.0 cpu, 0.0 io}
+    rel#51:HepRelVertex(rel#44:LogicalTableScan.NONE.[](table=[SAMPLE, posts])) = rel#44:LogicalTableScan.NONE.[](table=[SAMPLE, posts]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+    rel#50:HepRelVertex(rel#43:LogicalTableScan.NONE.[](table=[SAMPLE, users])) = rel#43:LogicalTableScan.NONE.[](table=[SAMPLE, users]), rowcount=100.0, cumulative cost={100.0 rows, 101.0 cpu, 0.0 io}
+}
+2025-10-07 00:05:15.564 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - Applying rule set [FilterTableScanRule]
+2025-10-07 00:05:15.564 [com.smooth.CalciteDemo.main()] TRACE o.apache.calcite.plan.RelOptPlanner - Applying rule set [ProjectTableScanRule]
+2025-10-07 00:05:15.564 [com.smooth.CalciteDemo.main()] DEBUG o.a.c.p.A.rule_execution_summary - Rule Attempts Info for HepPlanner
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] DEBUG o.a.c.p.A.rule_execution_summary - 
+Rules                                                                   Attempts           Time (us)
+FilterIntoJoinRule                                                             2               1,001
+* Total                                                                        2               1,001
+
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#59:LogicalProject.NONE.[](input=HepRelVertex#67,exprs=[$1, $9, $18])
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#66:LogicalJoin.NONE.[](left=HepRelVertex#72,right=HepRelVertex#65,condition==($0, $14),joinType=inner)
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#71:LogicalJoin.NONE.[](left=HepRelVertex#70,right=HepRelVertex#51,condition==($0, $8),joinType=inner)
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#68:LogicalFilter.NONE.[](input=HepRelVertex#50,condition=$4)
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#43:LogicalTableScan.NONE.[](table=[SAMPLE, users])
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#44:LogicalTableScan.NONE.[](table=[SAMPLE, posts])
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#62:LogicalFilter.NONE.[](input=HepRelVertex#54,condition=>($5, 100))
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] DEBUG o.apache.calcite.plan.RelOptPlanner - For final plan, using rel#46:LogicalTableScan.NONE.[](table=[SAMPLE, orders])
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Optimized Query Plan:
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - LogicalProject(name=[$1], title=[$9], total_amount=[$18])
+  LogicalJoin(condition=[=($0, $14)], joinType=[inner])
+    LogicalJoin(condition=[=($0, $8)], joinType=[inner])
+      LogicalFilter(condition=[$4])
+        LogicalTableScan(table=[[SAMPLE, users]])
+      LogicalTableScan(table=[[SAMPLE, posts]])
+    LogicalFilter(condition=[>($5, 100)])
+      LogicalTableScan(table=[[SAMPLE, orders]])
+
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+SQL Parsing Benefits:
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Natural SQL syntax is easier to read and maintain
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Supports complex query structures out of the box
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Leverages Calcite's robust SQL parser
+2025-10-07 00:05:15.565 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Enables optimization of real-world SQL queries
+2025-10-07 00:05:15.566 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - 
+Optimization Benefits:
+2025-10-07 00:05:15.566 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Reduced data processing overhead
+2025-10-07 00:05:15.566 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Improved query execution performance
+2025-10-07 00:05:15.566 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Lower memory usage
+2025-10-07 00:05:15.566 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - - Better resource utilization
+2025-10-07 00:05:15.566 [com.smooth.CalciteDemo.main()] INFO  com.smooth.CalciteDemo - Demo completed successfully!
